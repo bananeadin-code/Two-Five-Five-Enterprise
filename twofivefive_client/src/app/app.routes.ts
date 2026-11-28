@@ -38,6 +38,11 @@ export const routes: Routes = [
     loadComponent: () => import('@features/contact/contact-page').then((m) => m.ContactPage),
   },
   {
+    path: 'privacidad',
+    title: 'Aviso de privacidad',
+    loadComponent: () => import('@features/legal/privacy-page').then((m) => m.PrivacyPage),
+  },
+  {
     path: '**',
     title: 'Página no encontrada',
     loadComponent: () => import('@layout/not-found/not-found').then((m) => m.NotFound),

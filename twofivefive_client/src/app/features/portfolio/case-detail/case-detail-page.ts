@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { SITE } from '@content/site';
+import { CtaBand } from '@shared/ui/cta-band/cta-band';
 import { PageHeader } from '@shared/ui/page-header/page-header';
 import { PortfolioRepository } from '../data-access/portfolio-repository';
 import { CATEGORY_LABELS } from '../models/case-study';
@@ -11,7 +12,7 @@ import { CaseDetailSkeleton } from './case-detail-skeleton';
 
 @Component({
   selector: 'app-case-detail-page',
-  imports: [RouterLink, PageHeader, CaseCover, CaseDetailSkeleton],
+  imports: [RouterLink, PageHeader, CtaBand, CaseCover, CaseDetailSkeleton],
   templateUrl: './case-detail-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

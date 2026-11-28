@@ -8,7 +8,9 @@ import { type CaseStudy } from '../../models/case-study';
     <div class="overflow-hidden rounded-xl border border-line bg-surface shadow-soft">
       <div class="flex items-center gap-3 border-b border-line bg-canvas px-4 py-2.5">
         <span aria-hidden="true" class="h-1.5 w-8 shrink-0 rounded-sm bg-ink-200"></span>
-        <span class="truncate font-mono text-[0.6875rem] text-ink-500">{{ study().domain }}</span>
+        <span class="truncate font-mono text-[0.6875rem] text-ink-500">
+          {{ study().domain ?? 'Sistema interno' }}
+        </span>
       </div>
       @if (study().cover; as cover) {
         <img

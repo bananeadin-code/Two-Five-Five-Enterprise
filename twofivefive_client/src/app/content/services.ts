@@ -27,7 +27,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
         title: 'Sitios y aplicaciones web',
         summary:
           'Sitios rápidos y aplicaciones a medida, desde el diseño de la interfaz hasta producción y disponibilidad.',
-        stack: ['Angular', 'React', 'Vue.js', 'TypeScript'],
+        stack: ['Angular', 'React', 'TypeScript', 'Node.js', 'Autenticación'],
         includes: ['Diseño responsivo', 'Paneles de administración', 'Optimización y SEO técnico'],
       },
       {
@@ -35,7 +35,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
         title: 'APIs e integraciones',
         summary:
           'Conectamos tus sistemas entre sí y con servicios de terceros: pagos, inventarios o CRMs.',
-        stack: ['Spring Boot', 'Node.js', 'Python', 'Bases de datos'],
+        stack: ['Spring Boot', 'APIs REST', 'Python', 'Bases de datos'],
         includes: ['Diseño de APIs REST', 'Integraciones con terceros', 'Documentación de la API'],
       },
       {

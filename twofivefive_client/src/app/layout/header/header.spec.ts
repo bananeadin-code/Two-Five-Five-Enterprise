@@ -74,7 +74,7 @@ describe('Header', () => {
   it('elevates the bar once the page scrolls', async () => {
     const { fixture, element } = await setup();
     const bar = element.querySelector('header');
-    expect(bar?.classList.contains('border-transparent')).toBe(true);
+    expect(bar?.classList.contains('backdrop-blur-md')).toBe(false);
 
     Object.defineProperty(window, 'scrollY', { value: 120, configurable: true });
     window.dispatchEvent(new Event('scroll'));

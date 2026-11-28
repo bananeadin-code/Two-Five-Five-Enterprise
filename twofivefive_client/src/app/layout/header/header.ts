@@ -41,11 +41,11 @@ export class Header {
 
   protected readonly barClass = computed(() => {
     if (this.menuOpen()) {
-      return 'border-line bg-canvas';
+      return 'border-ink-100 bg-ink-50';
     }
     return this.scrolled()
-      ? 'border-line bg-canvas/85 backdrop-blur-md'
-      : 'border-transparent bg-transparent';
+      ? 'border-ink-100 bg-ink-50/90 backdrop-blur-md'
+      : 'border-ink-100 bg-ink-50';
   });
 
   constructor() {

@@ -21,7 +21,7 @@ export const PAGES: Readonly<Record<PageId, PageIntro>> = {
   },
   nosotros: {
     title: 'Nosotros',
-    intro: 'Un equipo comprometido de desarrollo e infraestructura de nube que trabaja contigo.',
+    intro: 'Un equipo comprometido de desarrollo e infraestructura en la nube que trabaja contigo.',
   },
   contacto: {
     title: 'Contacto',

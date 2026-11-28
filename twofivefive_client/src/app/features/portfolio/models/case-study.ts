@@ -6,7 +6,7 @@ export interface CaseStudy {
   readonly client: string;
   readonly year: number;
   readonly category: ServiceCategoryId;
-  readonly domain: string;
+  readonly domain: string | null;
   readonly summary: string;
   readonly challenge: string;
   readonly solution: string;

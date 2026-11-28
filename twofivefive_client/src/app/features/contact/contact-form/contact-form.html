@@ -1,0 +1,241 @@
+<div role="status" aria-live="polite" class="sr-only">
+  @switch (status()) {
+    @case ('sending') {
+      Enviando mensaje.
+    }
+    @case ('sent') {
+      Mensaje enviado.
+    }
+  }
+</div>
+
+@if (status() === 'sent') {
+  <div class="rounded-2xl border border-line bg-surface p-8 shadow-soft sm:p-10">
+    <h2 class="text-2xl font-semibold tracking-tight">Mensaje enviado</h2>
+    <p class="mt-3 max-w-lg leading-relaxed text-ink-600">
+      Gracias por escribirnos. Te respondemos en menos de {{ copy.responseTime }}
+      @if (sentTo()) {
+        en <span class="font-medium text-ink-900">{{ sentTo() }}</span>
+      }
+      .
+    </p>
+    <button type="button" class="btn btn-secondary mt-8" (click)="startOver()">
+      Enviar otro mensaje
+    </button>
+  </div>
+} @else {
+  <form
+    novalidate
+    [formGroup]="form"
+    [attr.aria-busy]="status() === 'sending'"
+    class="rounded-2xl border border-line bg-surface p-6 shadow-soft sm:p-10"
+    (ngSubmit)="submit()"
+  >
+    @if (showSummary() && invalidFields().length > 0) {
+      <div
+        #summary
+        tabindex="-1"
+        role="alert"
+        class="mb-8 rounded-xl border border-brand-200 bg-brand-50 p-5"
+      >
+        <h2 class="text-sm font-semibold">Revisa estos campos antes de enviar:</h2>
+        <ul class="mt-3 space-y-1.5 text-sm">
+          @for (field of invalidFields(); track field) {
+            <li>
+              <button
+                type="button"
+                class="cursor-pointer text-left font-medium text-brand-700 underline underline-offset-2"
+                (click)="focusField(field)"
+              >
+                {{ label(field) }}: {{ errorFor(field) }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+
+    <fieldset>
+      <legend class="text-sm font-semibold">
+        ¿Qué necesitas? <span class="font-normal text-ink-500">(elige varios)</span>
+      </legend>
+      <div class="mt-3 flex flex-wrap gap-2">
+        @for (option of serviceOptions; track option.id) {
+          <label class="relative">
+            <input
+              type="checkbox"
+              class="peer sr-only"
+              [value]="option.id"
+              [checked]="isServiceSelected(option.id)"
+              (change)="toggleService(option.id, $event)"
+            />
+            <span
+              class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-canvas px-3.5 text-sm text-ink-700 transition-colors duration-200 peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 hover:border-brand-200"
+            >
+              @if (isServiceSelected(option.id)) {
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  class="size-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3.5 8.5l3 3L12.5 5" />
+                </svg>
+              }
+              {{ option.label }}
+            </span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="mt-8">
+      <legend class="text-sm font-semibold">
+        Presupuesto aproximado <span class="font-normal text-ink-500">(opcional)</span>
+      </legend>
+      <div class="mt-3 flex flex-wrap gap-2">
+        @for (option of budgetOptions; track option.id) {
+          <label class="relative">
+            <input type="radio" class="peer sr-only" formControlName="budget" [value]="option.id" />
+            <span
+              class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-canvas px-3.5 text-sm text-ink-700 transition-colors duration-200 peer-checked:border-ink-900 peer-checked:bg-ink-900 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-600 hover:border-brand-200"
+            >
+              @if (form.controls.budget.value === option.id) {
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  class="size-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3.5 8.5l3 3L12.5 5" />
+                </svg>
+              }
+              {{ option.label }}
+            </span>
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2">
+      <div>
+        <label for="contacto-name" class="text-sm font-semibold">Nombre</label>
+        <input
+          id="contacto-name"
+          type="text"
+          formControlName="name"
+          autocomplete="name"
+          maxlength="100"
+          class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+          [attr.aria-invalid]="errorFor('name') ? true : null"
+          [attr.aria-describedby]="errorFor('name') ? 'contacto-name-error' : null"
+        />
+        @if (errorFor('name'); as error) {
+          <p id="contacto-name-error" class="mt-2 text-sm font-medium text-ink-900">{{ error }}</p>
+        }
+      </div>
+
+      <div>
+        <label for="contacto-email" class="text-sm font-semibold">Correo</label>
+        <input
+          id="contacto-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          inputmode="email"
+          maxlength="254"
+          class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+          [attr.aria-invalid]="errorFor('email') ? true : null"
+          [attr.aria-describedby]="errorFor('email') ? 'contacto-email-error' : null"
+        />
+        @if (errorFor('email'); as error) {
+          <p id="contacto-email-error" class="mt-2 text-sm font-medium text-ink-900">{{ error }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="mt-6">
+      <label for="contacto-company" class="text-sm font-semibold">
+        Empresa <span class="font-normal text-ink-500">(opcional)</span>
+      </label>
+      <input
+        id="contacto-company"
+        type="text"
+        formControlName="company"
+        autocomplete="organization"
+        maxlength="120"
+        class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+        [attr.aria-invalid]="errorFor('company') ? true : null"
+        [attr.aria-describedby]="errorFor('company') ? 'contacto-company-error' : null"
+      />
+      @if (errorFor('company'); as error) {
+        <p id="contacto-company-error" class="mt-2 text-sm font-medium text-ink-900">{{ error }}</p>
+      }
+    </div>
+
+    <div class="mt-6">
+      <label for="contacto-message" class="text-sm font-semibold">Mensaje</label>
+      <textarea
+        id="contacto-message"
+        formControlName="message"
+        rows="5"
+        maxlength="2000"
+        class="mt-2 w-full rounded-lg border border-line bg-canvas px-4 py-3 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+        [attr.aria-invalid]="errorFor('message') ? true : null"
+        [attr.aria-describedby]="
+          errorFor('message')
+            ? 'contacto-message-error contacto-message-hint'
+            : 'contacto-message-hint'
+        "
+      ></textarea>
+      <p id="contacto-message-hint" class="mt-2 text-sm text-ink-500">
+        Qué quieres construir o mejorar, para cuándo y cualquier detalle que nos ayude.
+      </p>
+      @if (errorFor('message'); as error) {
+        <p id="contacto-message-error" class="mt-1 text-sm font-medium text-ink-900">{{ error }}</p>
+      }
+    </div>
+
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="contacto-website">Sitio web</label>
+      <input
+        id="contacto-website"
+        type="text"
+        formControlName="website"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
+    @if (status() === 'error') {
+      <div role="alert" class="mt-8 rounded-xl border border-ink-900 bg-surface p-5 text-sm">
+        <p class="font-semibold">No pudimos enviar tu mensaje.</p>
+        <p class="mt-1 text-ink-600">
+          Tus datos siguen aquí. Vuelve a intentarlo o escríbenos directamente a
+          <a
+            [href]="'mailto:' + email"
+            class="font-medium text-brand-700 underline underline-offset-2"
+            >{{ email }}</a>.
+        </p>
+      </div>
+    }
+
+    <button type="submit" class="btn btn-primary mt-8 h-12 w-full text-base">
+      {{ status() === 'sending' ? 'Enviando…' : 'Enviar mensaje' }}
+    </button>
+    <p class="mt-5 text-xs leading-relaxed text-ink-500">
+      {{ privacy.text }}
+      <a routerLink="/privacidad" class="font-medium text-brand-700 underline underline-offset-2">{{
+        privacy.linkLabel
+      }}</a>.
+    </p>
+  </form>
+}
