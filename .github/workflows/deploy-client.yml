@@ -1,0 +1,78 @@
+name: Deploy client
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'twofivefive_client/**'
+      - '.github/workflows/deploy-client.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-client
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: twofivefive_client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: twofivefive_client/.nvmrc
+          cache: npm
+          cache-dependency-path: twofivefive_client/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: client-dist
+          path: twofivefive_client/dist/twofivefive_client/browser
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      BUCKET: ${{ vars.S3_BUCKET }}
+      DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: client-dist
+          path: site
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload fingerprinted assets
+        run: >
+          aws s3 sync site "s3://$BUCKET" --delete
+          --exclude "index.html" --exclude "brand/*"
+          --cache-control "public,max-age=31536000,immutable"
+
+      - name: Upload brand assets
+        run: >
+          aws s3 sync site/brand "s3://$BUCKET/brand" --delete
+          --cache-control "public,max-age=86400"
+
+      - name: Upload index.html
+        run: >
+          aws s3 cp site/index.html "s3://$BUCKET/index.html"
+          --cache-control "no-cache"
+          --content-type "text/html; charset=utf-8"
+
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
