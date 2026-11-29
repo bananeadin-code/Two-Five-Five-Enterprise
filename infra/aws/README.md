@@ -149,7 +149,27 @@ Esta política solo permite listar y escribir en ese bucket e invalidar esa dist
 3. **Role name**: `github-deploy-twofivefive-site`.
 4. Al crearlo, abre el rol y copia su **ARN**.
 
-La política de confianza solo deja usar el rol a GitHub Actions del repositorio `bananeadin-code/Two-Five-Five-Enterprise` cuando el job corre en el entorno `production`. Si cambiáis el nombre del repositorio o de la organización, actualiza la línea `sub`.
+La política de confianza solo deja usar el rol a GitHub Actions del repositorio `bananeadin-code/Two-Five-Five-Enterprise` cuando el job corre en el entorno `production`.
+
+**Formato del `sub`.** GitHub incluye en el token los identificadores numéricos del propietario y del repositorio:
+
+```
+repo:bananeadin-code@246899438/Two-Five-Five-Enterprise@1472327192:environment:production
+```
+
+El formato antiguo, sin los `@números` (`repo:bananeadin-code/Two-Five-Five-Enterprise:environment:production`), ya no coincide y provoca `Not authorized to perform sts:AssumeRoleWithWebIdentity`. Los identificadores protegen frente a alguien que recree un usuario o repositorio con el mismo nombre. Si movéis el repositorio a otra cuenta u organización, cambiarán, y habrá que actualizar esta línea.
+
+Para ver el `sub` exacto que envía GitHub, añade temporalmente este paso al job `deploy`, antes de `configure-aws-credentials`. Imprime solo datos públicos del token, no el token completo:
+
+```yaml
+- name: Show OIDC claims (temporal)
+  run: |
+    TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+      "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+    PAYLOAD=$(echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+')
+    while [ $(( ${#PAYLOAD} % 4 )) -ne 0 ]; do PAYLOAD="$PAYLOAD="; done
+    echo "$PAYLOAD" | base64 -d | jq '{sub, aud, repository, environment}'
+```
 
 ## 8. Configuración en GitHub
 
