@@ -17,13 +17,17 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { BUDGET_OPTIONS, CONTACT_COPY, SERVICE_OPTIONS } from '@content/contact';
+import { BUDGET_OPTIONS, type ChoiceOption, CONTACT_COPY, SERVICE_OPTIONS } from '@content/contact';
 import { PRIVACY_SUMMARY } from '@content/privacy';
 import { SITE } from '@content/site';
 import { ContactGateway, type ContactRequest } from '../data-access/contact-gateway';
 
 type SubmitStatus = 'idle' | 'sending' | 'sent' | 'error';
 type TextField = 'name' | 'email' | 'company' | 'message';
+
+function labelFor(options: readonly ChoiceOption[], id: string): string {
+  return options.find((option) => option.id === id)?.label ?? id;
+}
 
 const FIELD_LABELS: Readonly<Record<TextField, string>> = {
   name: 'Nombre',
@@ -159,9 +163,12 @@ export class ContactForm {
 
   private toRequest(): ContactRequest {
     const value = this.form.getRawValue();
+    const budget = value.budget || null;
     return {
       services: value.services,
-      budget: value.budget || null,
+      serviceLabels: value.services.map((id) => labelFor(this.serviceOptions, id)),
+      budget,
+      budgetLabel: budget ? labelFor(this.budgetOptions, budget) : null,
       name: value.name.trim(),
       email: value.email.trim(),
       company: value.company.trim() || null,

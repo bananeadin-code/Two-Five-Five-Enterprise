@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { SERVICE_OPTIONS } from '@content/contact';
 import { type Observable, of, throwError } from 'rxjs';
 import { ContactGateway, type ContactRequest } from '../data-access/contact-gateway';
 import { ContactForm } from './contact-form';
@@ -76,8 +77,10 @@ describe('ContactForm', () => {
       email: 'ana@empresa.com',
       company: null,
       budget: null,
+      budgetLabel: null,
+      services: [SERVICE_OPTIONS[0]?.id],
+      serviceLabels: [SERVICE_OPTIONS[0]?.label],
     });
-    expect(gateway.sent[0]?.services).toHaveLength(1);
     expect(element.querySelector('h2')?.textContent?.trim()).toBe('Mensaje enviado');
   });
 

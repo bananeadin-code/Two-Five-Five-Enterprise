@@ -2,7 +2,9 @@ import { type Observable } from 'rxjs';
 
 export interface ContactRequest {
   readonly services: readonly string[];
+  readonly serviceLabels: readonly string[];
   readonly budget: string | null;
+  readonly budgetLabel: string | null;
   readonly name: string;
   readonly email: string;
   readonly company: string | null;
