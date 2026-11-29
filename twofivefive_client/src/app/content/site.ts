@@ -17,6 +17,6 @@ export const SITE: SiteConfig = {
   tagline: 'Desarrollo de software e infraestructura de nube',
   summary: 'Desarrollo de software e infraestructura en la nube.',
   city: 'Durango',
-  email: 'hola@twofivefive.com',
+  email: 'hola@2fivefive.com',
   channels: [],
 };
