@@ -15,8 +15,8 @@ export interface StackGroup {
 }
 
 export const ABOUT_STORY: readonly string[] = [
-  'Somos un equipo de estudiantes de ciberseguridad en Durango que ya desarrolla y opera proyectos reales.',
-  'Nos juntamos porque entre todos cubrimos el camino completo: escribir el software, levantar la infraestructura en la nube, mantenerla monitoreada y cuidar su seguridad.',
+  'Somos un equipo de estudiantes de ciberseguridad en Durango que ya desarrolla y opera proyectos.',
+  'Nos juntamos porque entre todos cubrimos el camino completo, el cual es escribir el software, levantar la infraestructura en la nube, mantenerla monitoreada y cuidar su seguridad.',
   'Trabajamos de forma freelance, con trato directo y sin intermediarios, para que siempre sepas quién está construyendo tu proyecto y cómo va.',
 ];
 
