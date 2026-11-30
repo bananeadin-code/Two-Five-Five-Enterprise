@@ -81,8 +81,8 @@ command="sudo /usr/local/bin/twofivefive-deploy",restrict ssh-ed25519 AAAA... gi
 | Tipo | Nombre | Valor |
 |---|---|---|
 | Secret | `LIGHTSAIL_SSH_KEY` | Llave privada `ed25519` del despliegue |
-| Variable | `LIGHTSAIL_HOST` | `origin.2fivefive.com` |
-| Variable | `LIGHTSAIL_KNOWN_HOSTS` | Salida de `ssh-keyscan -t ed25519 origin.2fivefive.com`, verificada contra la huella de la instancia |
+| Secret | `LIGHTSAIL_HOST` | `origin.2fivefive.com` |
+| Secret | `LIGHTSAIL_KNOWN_HOSTS` | Salida de `ssh-keyscan -t ed25519 origin.2fivefive.com`, verificada contra la huella de la instancia |
 
 ## CloudFront y WAF
 

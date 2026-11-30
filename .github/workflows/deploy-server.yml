@@ -50,7 +50,7 @@ jobs:
       - name: Configure SSH
         env:
           SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
-          KNOWN_HOSTS: ${{ vars.LIGHTSAIL_KNOWN_HOSTS }}
+          KNOWN_HOSTS: ${{ secrets.LIGHTSAIL_KNOWN_HOSTS }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
@@ -59,7 +59,7 @@ jobs:
 
       - name: Deploy
         env:
-          HOST: ${{ vars.LIGHTSAIL_HOST }}
+          HOST: ${{ secrets.LIGHTSAIL_HOST }}
         run: >
           ssh -i ~/.ssh/deploy_key
           -o IdentitiesOnly=yes
