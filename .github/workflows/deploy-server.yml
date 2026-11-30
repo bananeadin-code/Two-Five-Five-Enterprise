@@ -1,0 +1,72 @@
+name: Deploy server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'twofivefive_server/**'
+      - '.github/workflows/deploy-server.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-server
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: twofivefive_server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: twofivefive_server/pom.xml
+      - run: ./mvnw -B verify
+      - run: cp target/twofivefive-server-*.jar target/twofivefive-server.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: server-jar
+          path: twofivefive_server/target/twofivefive-server.jar
+          retention-days: 7
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: server-jar
+          path: artifact
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.LIGHTSAIL_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          HOST: ${{ vars.LIGHTSAIL_HOST }}
+        run: >
+          ssh -i ~/.ssh/deploy_key
+          -o IdentitiesOnly=yes
+          -o StrictHostKeyChecking=yes
+          -o ConnectTimeout=20
+          "deploy@$HOST" < artifact/twofivefive-server.jar
+
+      - name: Remove SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

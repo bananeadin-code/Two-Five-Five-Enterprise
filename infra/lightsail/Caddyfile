@@ -1,0 +1,7 @@
+origin.2fivefive.com {
+	@cloudfront header X-Origin-Verify {$ORIGIN_VERIFY_SECRET}
+	handle @cloudfront {
+		reverse_proxy 127.0.0.1:8080
+	}
+	respond 403
+}

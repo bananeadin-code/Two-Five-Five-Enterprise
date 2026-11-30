@@ -1,0 +1,17 @@
+[Unit]
+Description=Two Five Five API
+After=network.target
+
+[Service]
+User=twofivefive
+WorkingDirectory=/var/lib/twofivefive
+EnvironmentFile=/etc/twofivefive/api.env
+ExecStart=/usr/bin/java -Xms128m -Xmx384m -XX:+UseSerialGC -jar /opt/twofivefive/twofivefive-server.jar
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/twofivefive
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
