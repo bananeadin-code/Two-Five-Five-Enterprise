@@ -1,0 +1,66 @@
+<section class="shell py-12 lg:py-16">
+  <div class="flex flex-wrap items-end justify-between gap-6">
+    <div>
+      <h1 class="text-4xl font-bold tracking-[-0.03em]">Casos</h1>
+      <p class="mt-2 text-ink-600">Lo que publiques aquí aparece en la página de casos.</p>
+    </div>
+    <a routerLink="/admin/casos/nuevo" class="btn btn-primary">Nuevo caso</a>
+  </div>
+
+  <p role="status" aria-live="polite" class="mt-6 text-sm text-ink-700">{{ notice() }}</p>
+
+  @if (cases.error()) {
+    <p role="alert" class="mt-6 text-ink-600">
+      No pudimos cargar los casos. Recarga la página en unos minutos.
+    </p>
+  } @else if (cases.isLoading()) {
+    <p class="mt-6 text-ink-500">Cargando casos…</p>
+  } @else if ((cases.value() ?? []).length === 0) {
+    <div class="mt-6 rounded-xl border border-dashed border-line px-6 py-16 text-center">
+      <p class="text-ink-600">Todavía no hay casos.</p>
+    </div>
+  } @else {
+    <ul class="mt-6 divide-y divide-line rounded-xl border border-line bg-surface shadow-soft">
+      @for (study of cases.value(); track study.slug) {
+        <li class="flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+          <div class="min-w-0 flex-1">
+            <p class="truncate font-semibold">{{ study.title }}</p>
+            <p class="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+              <span
+                class="rounded-md border border-brand-200 bg-brand-50 px-2 py-0.5 font-medium text-brand-700"
+              >
+                {{ labels[study.category] }}
+              </span>
+              <span class="font-mono">{{ study.year }}</span>
+              <span class="font-mono">/{{ study.slug }}</span>
+              @if (study.featured) {
+                <span class="font-medium text-ink-700">Destacado</span>
+              }
+              @if (!study.cover) {
+                <span>Sin portada</span>
+              }
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <a
+              [routerLink]="['/admin/casos', study.slug]"
+              class="btn btn-secondary h-9 px-3"
+              [attr.aria-label]="'Editar ' + study.title"
+            >
+              Editar
+            </a>
+            <button
+              type="button"
+              class="btn btn-secondary h-9 px-3"
+              [disabled]="deleting() === study.slug"
+              [attr.aria-label]="'Eliminar ' + study.title"
+              (click)="remove(study)"
+            >
+              {{ deleting() === study.slug ? 'Eliminando…' : 'Eliminar' }}
+            </button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -12,7 +12,7 @@ import { provideRouteFocus } from '@core/routing/route-focus';
 import { ContactGateway } from '@features/contact/data-access/contact-gateway';
 import { HttpContactGateway } from '@features/contact/data-access/http-contact-gateway';
 import { PortfolioRepository } from '@features/portfolio/data-access/portfolio-repository';
-import { StaticPortfolioRepository } from '@features/portfolio/data-access/static-portfolio-repository';
+import { HttpPortfolioRepository } from '@features/portfolio/data-access/http-portfolio-repository';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
     { provide: TitleStrategy, useClass: PageTitleStrategy },
     provideRouteFocus(),
     provideHttpClient(withFetch()),
-    { provide: PortfolioRepository, useClass: StaticPortfolioRepository },
+    { provide: PortfolioRepository, useClass: HttpPortfolioRepository },
     { provide: ContactGateway, useClass: HttpContactGateway },
   ],
 };

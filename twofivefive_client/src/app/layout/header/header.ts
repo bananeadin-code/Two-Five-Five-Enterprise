@@ -14,12 +14,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CONTACT_LINK, NAV_LINKS } from '@content/nav-links';
 import { SITE } from '@content/site';
 import { Logo } from '@shared/ui/logo/logo';
+import { ThemeToggle } from './theme-toggle/theme-toggle';
 
 const SCROLL_THRESHOLD = 8;
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, Logo],
+  imports: [RouterLink, RouterLinkActive, Logo, ThemeToggle],
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {

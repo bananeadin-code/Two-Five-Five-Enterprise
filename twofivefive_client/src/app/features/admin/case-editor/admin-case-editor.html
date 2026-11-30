@@ -1,0 +1,215 @@
+<section class="shell py-12 lg:py-16">
+  <a
+    routerLink="/admin"
+    class="inline-flex items-center gap-2 rounded-md text-sm font-medium text-brand-700 hover:text-brand-800"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      class="size-3.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M10 3.5L5.5 8l4.5 4.5" />
+    </svg>
+    Todos los casos
+  </a>
+
+  <h1 class="mt-6 text-4xl font-bold tracking-[-0.03em]">
+    {{ isNew() ? 'Nuevo caso' : 'Editar caso' }}
+  </h1>
+
+  <p role="status" aria-live="polite" class="mt-4 text-sm font-medium text-brand-700">
+    {{ notice() }}
+  </p>
+
+  @if (study.error()) {
+    <p role="alert" class="mt-6 text-ink-600">
+      No encontramos este caso.
+      <a routerLink="/admin" class="font-medium text-brand-700 underline underline-offset-2"
+        >Volver al listado</a
+      >.
+    </p>
+  } @else if (study.isLoading()) {
+    <p class="mt-6 text-ink-500">Cargando caso…</p>
+  } @else {
+    <div class="mt-8 grid gap-10 lg:grid-cols-12">
+      <form
+        novalidate
+        [formGroup]="form"
+        [attr.aria-busy]="saving()"
+        class="rounded-2xl border border-line bg-surface p-6 shadow-soft sm:p-8 lg:col-span-8"
+        (ngSubmit)="save()"
+      >
+        <div class="grid gap-6 sm:grid-cols-2">
+          @for (field of fields; track field.name) {
+            <div [class.sm:col-span-2]="field.rows">
+              <label [for]="'caso-' + field.name" class="text-sm font-semibold">{{
+                field.label
+              }}</label>
+              @if (field.rows) {
+                <textarea
+                  [id]="'caso-' + field.name"
+                  [formControlName]="field.name"
+                  [rows]="field.rows"
+                  [attr.maxlength]="field.maxLength"
+                  class="mt-2 w-full rounded-lg border border-line bg-canvas px-4 py-3 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+                  [attr.aria-invalid]="fieldError(field.name) ? true : null"
+                  [attr.aria-describedby]="'caso-' + field.name + '-help'"
+                ></textarea>
+              } @else {
+                <input
+                  type="text"
+                  [id]="'caso-' + field.name"
+                  [formControlName]="field.name"
+                  [attr.maxlength]="field.maxLength"
+                  class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+                  [attr.aria-invalid]="fieldError(field.name) ? true : null"
+                  [attr.aria-describedby]="'caso-' + field.name + '-help'"
+                />
+              }
+              <div [id]="'caso-' + field.name + '-help'">
+                @if (field.hint) {
+                  <p class="mt-2 text-sm text-ink-500">{{ field.hint }}</p>
+                }
+                @if (fieldError(field.name); as message) {
+                  <p class="mt-1 text-sm font-medium text-ink-900">{{ message }}</p>
+                }
+              </div>
+            </div>
+          }
+
+          <div>
+            <label for="caso-year" class="text-sm font-semibold">Año</label>
+            <input
+              id="caso-year"
+              type="number"
+              inputmode="numeric"
+              min="2000"
+              max="2100"
+              formControlName="year"
+              class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+              [attr.aria-invalid]="fieldError('year') ? true : null"
+              aria-describedby="caso-year-help"
+            />
+            <div id="caso-year-help">
+              @if (fieldError('year'); as message) {
+                <p class="mt-1 text-sm font-medium text-ink-900">{{ message }}</p>
+              }
+            </div>
+          </div>
+
+          <div>
+            <label for="caso-category" class="text-sm font-semibold">Categoría</label>
+            <select
+              id="caso-category"
+              formControlName="category"
+              class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none"
+            >
+              @for (category of categories; track category[0]) {
+                <option [value]="category[0]">{{ category[1] }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="caso-stack" class="text-sm font-semibold">Tecnologías</label>
+            <input
+              id="caso-stack"
+              type="text"
+              formControlName="stack"
+              class="mt-2 h-12 w-full rounded-lg border border-line bg-canvas px-4 text-base transition-colors focus:border-brand-600 focus:bg-surface focus:outline-none aria-invalid:border-ink-900"
+              [attr.aria-invalid]="fieldError('stack') ? true : null"
+              aria-describedby="caso-stack-help"
+            />
+            <div id="caso-stack-help">
+              <p class="mt-2 text-sm text-ink-500">Separadas por comas: React, Node.js, AWS.</p>
+              @if (fieldError('stack'); as message) {
+                <p class="mt-1 text-sm font-medium text-ink-900">{{ message }}</p>
+              }
+            </div>
+          </div>
+
+          <label class="flex items-center gap-3 text-sm font-semibold sm:col-span-2">
+            <input type="checkbox" formControlName="featured" class="size-4 accent-brand-600" />
+            Destacar en la página de inicio
+          </label>
+        </div>
+
+        @if (error(); as message) {
+          <p role="alert" class="mt-8 rounded-xl border border-ink-900 bg-surface p-4 text-sm">
+            {{ message }}
+          </p>
+        }
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <button type="submit" class="btn btn-primary" [disabled]="saving()">
+            {{ saving() ? 'Guardando…' : isNew() ? 'Crear caso' : 'Guardar cambios' }}
+          </button>
+          @if (!isNew()) {
+            <a [routerLink]="['/casos', slug()]" class="btn btn-secondary">Ver en el sitio</a>
+          }
+        </div>
+      </form>
+
+      <aside class="lg:col-span-4">
+        <h2 class="text-sm font-semibold">Portada</h2>
+        @if (isNew()) {
+          <p class="mt-2 text-sm text-ink-500">Guarda el caso para poder subir su portada.</p>
+        } @else {
+          <div class="mt-3 overflow-hidden rounded-xl border border-line bg-surface shadow-soft">
+            @if (cover(); as src) {
+              <img
+                [src]="src"
+                alt="Portada actual"
+                width="1600"
+                height="1000"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            } @else {
+              <div
+                class="grid aspect-[16/10] place-items-center bg-linear-to-br from-brand-100 via-brand-50 to-surface font-mono text-xs text-brand-700"
+              >
+                Sin portada
+              </div>
+            }
+          </div>
+          <p class="mt-3 text-sm text-ink-500">
+            PNG, JPG o WebP de hasta 5 MB, idealmente 1600×1000.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <label
+              class="btn btn-secondary h-9 px-3 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-brand-600"
+              [class.pointer-events-none]="coverBusy()"
+            >
+              {{ coverBusy() ? 'Procesando…' : cover() ? 'Cambiar imagen' : 'Subir imagen' }}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                class="sr-only"
+                [disabled]="coverBusy()"
+                (change)="uploadCover($event)"
+              />
+            </label>
+            @if (cover()) {
+              <button
+                type="button"
+                class="btn btn-secondary h-9 px-3"
+                [disabled]="coverBusy()"
+                (click)="removeCover()"
+              >
+                Quitar
+              </button>
+            }
+          </div>
+          @if (coverError(); as message) {
+            <p role="alert" class="mt-3 text-sm font-medium text-ink-900">{{ message }}</p>
+          }
+        }
+      </aside>
+    </div>
+  }
+</section>

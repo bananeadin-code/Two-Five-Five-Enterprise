@@ -14,7 +14,7 @@
       [tabIndex]="category.id === selectedId() ? 0 : -1"
       class="h-10 cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors duration-200"
       [class.bg-ink-900]="category.id === selectedId()"
-      [class.text-white]="category.id === selectedId()"
+      [class.text-canvas]="category.id === selectedId()"
       [class.text-ink-600]="category.id !== selectedId()"
       (click)="select(category.id)"
       (keydown)="onTabKeydown($event, i)"

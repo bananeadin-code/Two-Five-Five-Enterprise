@@ -48,7 +48,7 @@ import { ServicesOverview } from './sections/services-overview/services-overview
     @defer (on viewport) {
       <app-process-overview class="motion-safe:animate-fade-in" />
     } @placeholder {
-      <div class="min-h-[40rem] bg-ink-900"></div>
+      <div class="on-dark min-h-[40rem] bg-ink-900"></div>
     }
 
     @defer (on viewport) {

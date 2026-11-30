@@ -21,7 +21,8 @@
       }
     </ul>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-3">
+      <app-theme-toggle class="max-md:hidden" />
       <a [routerLink]="contact.path" class="btn btn-primary hidden md:inline-flex">
         {{ contact.label }}
       </a>
@@ -73,6 +74,10 @@
           </a>
         </li>
       }
+      <li class="flex items-center justify-between gap-4 border-t border-line pt-4 pb-2">
+        <span class="text-base font-medium text-ink-700">Tema</span>
+        <app-theme-toggle />
+      </li>
       <li class="pt-4">
         <a [routerLink]="contact.path" class="btn btn-primary w-full" (click)="closeMenu()">
           {{ contact.label }}

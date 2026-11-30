@@ -33,7 +33,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       />
       <path
         d="M0 380C180 320 320 410 520 360S860 210 1040 262 1320 128 1440 140"
-        class="stroke-white"
+        class="stroke-white dark:stroke-brand-300"
         stroke-width="1.5"
         vector-effect="non-scaling-stroke"
       />

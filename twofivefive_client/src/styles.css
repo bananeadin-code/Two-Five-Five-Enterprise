@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
@@ -81,6 +83,54 @@
   }
 }
 
+:root {
+  color-scheme: light;
+  --focus-ring: var(--color-brand-600);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --focus-ring: #5f95ef;
+
+  --color-canvas: #070e1d;
+  --color-surface: #0d1830;
+  --color-line: #213353;
+
+  --color-brand-50: #0f1d3a;
+  --color-brand-100: #142a52;
+  --color-brand-200: #1f3f78;
+  --color-brand-300: #3263b4;
+  --color-brand-400: #5f95ef;
+  --color-brand-500: #4a88f0;
+  --color-brand-600: #1d6ae6;
+  --color-brand-700: #8ab8ff;
+  --color-brand-800: #b3d0ff;
+  --color-brand-900: #d6e6ff;
+
+  --color-ink-50: #0b1527;
+  --color-ink-100: #172339;
+  --color-ink-200: #26354f;
+  --color-ink-300: #3b4b6a;
+  --color-ink-400: #7d8ba6;
+  --color-ink-500: #97a4bd;
+  --color-ink-600: #b3bfd4;
+  --color-ink-700: #cdd6e5;
+  --color-ink-800: #e1e7f1;
+  --color-ink-900: #f1f4fa;
+}
+
+:root[data-theme='dark'] .shadow-soft {
+  --tw-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+:root[data-theme='dark'] .on-dark {
+  --color-ink-300: #b6c0d1;
+  --color-ink-400: #8b97ad;
+  --color-ink-800: #1d3157;
+  --color-ink-900: #0f1c38;
+  border: 1px solid var(--color-line);
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -92,7 +142,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
 
@@ -135,7 +185,7 @@
   }
 
   .btn-dark {
-    @apply bg-ink-900 text-white hover:bg-ink-800;
+    @apply bg-ink-900 text-canvas hover:bg-ink-800;
   }
 }
 
@@ -201,4 +251,24 @@ details[open]::details-content {
   details::details-content {
     transition: none;
   }
+}
+
+html[data-theme-switching] *:not(.theme-motion),
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+html.theme-reveal::view-transition-old(root),
+html.theme-reveal::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-reveal::view-transition-old(root) {
+  z-index: 0;
+}
+
+html.theme-reveal::view-transition-new(root) {
+  z-index: 1;
 }

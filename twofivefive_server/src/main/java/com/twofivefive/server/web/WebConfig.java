@@ -17,8 +17,8 @@ public class WebConfig implements WebMvcConfigurer {
 	public void addCorsMappings(CorsRegistry registry) {
 		registry.addMapping("/api/**")
 				.allowedOrigins(corsProperties.allowedOrigins().toArray(String[]::new))
-				.allowedMethods("GET", "POST")
-				.allowedHeaders("Content-Type")
+				.allowedMethods("GET", "POST", "PUT", "DELETE")
+				.allowedHeaders("Content-Type", "X-XSRF-TOKEN")
 				.maxAge(3600);
 	}
 

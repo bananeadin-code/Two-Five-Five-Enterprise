@@ -43,6 +43,10 @@ export const routes: Routes = [
     loadComponent: () => import('@features/legal/privacy-page').then((m) => m.PrivacyPage),
   },
   {
+    path: 'admin',
+    loadChildren: () => import('@features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
+  {
     path: '**',
     title: 'Página no encontrada',
     loadComponent: () => import('@layout/not-found/not-found').then((m) => m.NotFound),

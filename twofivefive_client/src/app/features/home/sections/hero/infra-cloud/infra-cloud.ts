@@ -3,11 +3,13 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  effect,
   type ElementRef,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
+import { type Theme, ThemeService } from '@core/theme/theme';
 
 type Sphere = readonly [x: number, y: number, z: number, radius: number];
 
@@ -23,8 +25,20 @@ const SHELL_THICKNESS = 0.35;
 const DEPTH_SCALE = 0.6;
 const LINK_DISTANCE = 0.62;
 const MAX_LINKS_PER_NODE = 4;
-const BRAND = 0x1663df;
-const SKY = 0x5fa8ff;
+const THEME_DAMPING = 5;
+
+interface CloudPalette {
+  readonly low: number;
+  readonly high: number;
+  readonly link: number;
+  readonly linkOpacity: number;
+  readonly size: number;
+}
+
+const PALETTES: Record<Theme, CloudPalette> = {
+  light: { low: 0x1663df, high: 0x5fa8ff, link: 0x5fa8ff, linkOpacity: 0.4, size: 0.075 },
+  dark: { low: 0x4a88f0, high: 0xd6e9ff, link: 0x6fb2ff, linkOpacity: 0.5, size: 0.085 },
+};
 
 function supportsWebGl(): boolean {
   if (
@@ -117,10 +131,16 @@ function linkSegments(points: number[][]): number[] {
 export class InfraCloud {
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly destroyRef = inject(DestroyRef);
+  private readonly theme = inject(ThemeService).theme;
+  private applyTheme: ((theme: Theme) => void) | null = null;
 
   protected readonly supported = signal(true);
 
   constructor() {
+    effect(() => {
+      const theme = this.theme();
+      this.applyTheme?.(theme);
+    });
     afterNextRender(() => void this.start());
   }
 
@@ -148,17 +168,28 @@ export class InfraCloud {
     camera.position.set(0, 0, 7.2);
 
     const points = cloudShellPoints(NODE_COUNT);
-    const brand = new THREE.Color(BRAND);
-    const sky = new THREE.Color(SKY);
-    const colors = points.flatMap(([, y]) => {
-      const mixed = brand.clone().lerp(sky, Math.min(1, Math.max(0, ((y ?? 0) + 1.2) / 2.6)));
-      return [mixed.r, mixed.g, mixed.b];
-    });
+    const gradient = (palette: CloudPalette) => {
+      const low = new THREE.Color(palette.low);
+      const high = new THREE.Color(palette.high);
+      const mixed = new THREE.Color();
+      return Float32Array.from(
+        points.flatMap(([, y]) => {
+          mixed.lerpColors(low, high, THREE.MathUtils.clamp(((y ?? 0) + 1.2) / 2.6, 0, 1));
+          return [mixed.r, mixed.g, mixed.b];
+        }),
+      );
+    };
+    const lightColors = gradient(PALETTES.light);
+    const darkColors = gradient(PALETTES.dark);
+    const colorAttribute = new THREE.Float32BufferAttribute(lightColors.slice(), 3);
 
     const nodeGeometry = new THREE.BufferGeometry();
     nodeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flat(), 3));
-    nodeGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    const nodeMaterial = new THREE.PointsMaterial({ size: 0.075, vertexColors: true });
+    nodeGeometry.setAttribute('color', colorAttribute);
+    const nodeMaterial = new THREE.PointsMaterial({
+      size: PALETTES.light.size,
+      vertexColors: true,
+    });
 
     const linkGeometry = new THREE.BufferGeometry();
     linkGeometry.setAttribute(
@@ -166,10 +197,30 @@ export class InfraCloud {
       new THREE.Float32BufferAttribute(linkSegments(points), 3),
     );
     const linkMaterial = new THREE.LineBasicMaterial({
-      color: SKY,
+      color: PALETTES.light.link,
       transparent: true,
-      opacity: 0.4,
+      opacity: PALETTES.light.linkOpacity,
     });
+    const lightLink = new THREE.Color(PALETTES.light.link);
+    const darkLink = new THREE.Color(PALETTES.dark.link);
+
+    let mix = 0;
+    let mixTarget = 0;
+    let running = false;
+    const paint = (amount: number) => {
+      const target = colorAttribute.array;
+      for (let i = 0; i < target.length; i++) {
+        target[i] = THREE.MathUtils.lerp(lightColors[i] ?? 0, darkColors[i] ?? 0, amount);
+      }
+      colorAttribute.needsUpdate = true;
+      linkMaterial.color.lerpColors(lightLink, darkLink, amount);
+      linkMaterial.opacity = THREE.MathUtils.lerp(
+        PALETTES.light.linkOpacity,
+        PALETTES.dark.linkOpacity,
+        amount,
+      );
+      nodeMaterial.size = THREE.MathUtils.lerp(PALETTES.light.size, PALETTES.dark.size, amount);
+    };
 
     const cloud = new THREE.Group();
     cloud.add(new THREE.LineSegments(linkGeometry, linkMaterial));
@@ -189,6 +240,17 @@ export class InfraCloud {
     };
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
+
+    this.applyTheme = (theme) => {
+      mixTarget = theme === 'dark' ? 1 : 0;
+      if (running) {
+        return;
+      }
+      mix = mixTarget;
+      paint(mix);
+      renderer.render(scene, camera);
+    };
+    this.applyTheme(this.theme());
     resize();
 
     const pointer = { x: 0, y: 0 };
@@ -203,6 +265,13 @@ export class InfraCloud {
       timer.update();
       const delta = timer.getDelta();
       const elapsed = timer.getElapsed();
+      if (mix !== mixTarget) {
+        mix = THREE.MathUtils.damp(mix, mixTarget, THEME_DAMPING, delta);
+        if (Math.abs(mix - mixTarget) < 0.002) {
+          mix = mixTarget;
+        }
+        paint(mix);
+      }
       cloud.rotation.y = THREE.MathUtils.damp(
         cloud.rotation.y,
         Math.sin(elapsed * 0.15) * 0.45 + pointer.x * 0.3,
@@ -222,12 +291,18 @@ export class InfraCloud {
     if (!reducedMotion) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       visibility = new IntersectionObserver(([entry]) => {
-        renderer.setAnimationLoop(entry?.isIntersecting ? animate : null);
+        running = !!entry?.isIntersecting;
+        if (!running && mix !== mixTarget) {
+          mix = mixTarget;
+          paint(mix);
+        }
+        renderer.setAnimationLoop(running ? animate : null);
       });
       visibility.observe(canvas);
     }
 
     this.destroyRef.onDestroy(() => {
+      this.applyTheme = null;
       renderer.setAnimationLoop(null);
       visibility?.disconnect();
       resizeObserver.disconnect();

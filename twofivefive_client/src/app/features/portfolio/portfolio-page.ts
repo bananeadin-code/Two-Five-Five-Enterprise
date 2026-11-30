@@ -29,7 +29,7 @@ interface CategoryFilter {
             type="button"
             class="h-10 cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors duration-200"
             [class.bg-ink-900]="filter.id === category()"
-            [class.text-white]="filter.id === category()"
+            [class.text-canvas]="filter.id === category()"
             [class.text-ink-600]="filter.id !== category()"
             [attr.aria-pressed]="filter.id === category()"
             (click)="category.set(filter.id)"

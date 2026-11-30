@@ -10,6 +10,21 @@
       content="Two Five Five desarrolla software a medida y diseña, despliega y monitorea infraestructura en la nube."
     />
     <meta name="theme-color" content="#f5f8fe" />
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem('tff-theme');
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#070e1d');
+        }
+      })();
+    </script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" type="image/png" href="brand/logo-mark.png" />
   </head>
