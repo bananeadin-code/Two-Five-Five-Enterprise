@@ -15,12 +15,12 @@ async function setup() {
 }
 
 describe('Hero', () => {
-  it('renders the page heading with the emphasised word', async () => {
+  it('renders the whole headline as one heading without an accented word', async () => {
     const element = await setup();
     const heading = element.querySelector('h1');
 
-    expect(heading?.textContent).toContain(HERO.title.before);
-    expect(heading?.querySelector('.emphasis')?.textContent?.trim()).toBe(HERO.title.emphasis);
+    expect(heading?.querySelector('.sr-only')?.textContent?.trim()).toBe(HERO.title);
+    expect(heading?.querySelector('.statement, .emphasis')).toBeNull();
   });
 
   it('links the calls to action to their sections', async () => {

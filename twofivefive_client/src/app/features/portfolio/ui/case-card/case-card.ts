@@ -39,6 +39,13 @@ import { CaseCover } from '../case-cover/case-cover';
       </h3>
       <p class="mt-1 text-sm text-ink-500">{{ study().client }}</p>
       <p class="mt-3 max-w-prose leading-relaxed text-ink-600">{{ study().summary }}</p>
+      @if (prominent()) {
+        <p
+          class="mt-6 max-w-prose border-l-2 border-brand-600 pl-5 statement text-2xl text-ink-900"
+        >
+          {{ study().result }}
+        </p>
+      }
 
       <ul class="mt-5 flex flex-wrap gap-1.5" aria-label="Tecnologías">
         @for (tech of study().stack; track tech) {

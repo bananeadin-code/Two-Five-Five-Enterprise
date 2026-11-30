@@ -5,6 +5,7 @@ import {
   TitleStrategy,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withViewTransitions,
 } from '@angular/router';
 import { PageTitleStrategy } from '@core/routing/page-title.strategy';
 import { provideRouteFocus } from '@core/routing/route-focus';
@@ -21,6 +22,7 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled' }),
+      withViewTransitions(),
     ),
     { provide: TitleStrategy, useClass: PageTitleStrategy },
     provideRouteFocus(),

@@ -7,11 +7,7 @@ export interface HeroLink {
 
 export interface HeroContent {
   readonly availability: string;
-  readonly title: {
-    readonly before: string;
-    readonly emphasis: string;
-    readonly after: string;
-  };
+  readonly title: string;
   readonly summary: string;
   readonly primary: HeroLink;
   readonly secondary: HeroLink;
@@ -33,11 +29,7 @@ export interface DeployPreviewContent {
 
 export const HERO: HeroContent = {
   availability: 'Agenda abierta para nuevos proyectos',
-  title: {
-    before: 'Tu infraestructura,',
-    emphasis: 'ligera',
-    after: 'como una nube.',
-  },
+  title: 'Tu infraestructura, ligera como una nube.',
   summary:
     'Desarrollamos software a medida y lo llevamos a la nube: infraestructura, despliegues y monitoreo listos para crecer contigo.',
   primary: { label: 'Cuéntanos tu proyecto', path: '/contacto' },
@@ -47,7 +39,7 @@ export const HERO: HeroContent = {
 export const DEPLOY_PREVIEW: DeployPreviewContent = {
   description:
     'Ejemplo de un despliegue: compilación, pruebas, despliegue en AWS y monitoreo completados.',
-  project: 'tu-proyecto',
+  project: 'proyecto-ejemplo-01',
   branch: 'main',
   status: 'En línea',
   steps: [
@@ -58,3 +50,6 @@ export const DEPLOY_PREVIEW: DeployPreviewContent = {
   ],
   footnote: 'Publicado hace 2 min',
 };
+
+export const MANIFESTO =
+  'Escribimos el software que tu negocio necesita hoy y levantamos la infraestructura que lo sostiene mañana.';

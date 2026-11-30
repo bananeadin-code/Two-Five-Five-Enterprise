@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PAGES } from '@content/pages';
 import { CtaBand } from '@shared/ui/cta-band/cta-band';
-import { PageHeader } from '@shared/ui/page-header/page-header';
+import { PROCESS_STEPS } from '@content/process';
+import { type PageFact, PageHeader } from '@shared/ui/page-header/page-header';
 import { ProcessTimeline } from './process-timeline/process-timeline';
 import { ProcessTimelineSkeleton } from './process-timeline/process-timeline-skeleton';
 
@@ -10,7 +11,7 @@ import { ProcessTimelineSkeleton } from './process-timeline/process-timeline-ske
   imports: [PageHeader, CtaBand, ProcessTimeline, ProcessTimelineSkeleton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-page-header [title]="page.title" [intro]="page.intro" />
+    <app-page-header [title]="page.title" [intro]="page.intro" [facts]="facts" />
 
     <div class="shell pb-24 lg:pb-32">
       @defer (on idle) {
@@ -30,4 +31,9 @@ import { ProcessTimelineSkeleton } from './process-timeline/process-timeline-ske
 })
 export class ProcessPage {
   protected readonly page = PAGES.proceso;
+  protected readonly facts: readonly PageFact[] = [
+    { label: 'Etapas', value: String(PROCESS_STEPS.length) },
+    { label: 'Primera llamada', value: 'Sin costo' },
+    { label: 'Propuesta', value: 'Por escrito' },
+  ];
 }

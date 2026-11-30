@@ -1,11 +1,15 @@
 <div role="img" [attr.aria-label]="preview.description" class="relative mx-auto max-w-lg">
-  <img
-    src="brand/logo-mark.png"
-    alt=""
-    width="534"
-    height="355"
-    class="pointer-events-none ml-auto w-[88%] drop-shadow-[0_24px_40px_rgb(22_99_223/0.25)] select-none"
-  />
+  @defer (on idle) {
+    <app-infra-cloud class="ml-auto w-[96%] motion-safe:animate-fade-in" />
+  } @placeholder {
+    <img
+      src="brand/logo-mark.png"
+      alt=""
+      width="534"
+      height="355"
+      class="pointer-events-none ml-auto w-[88%] drop-shadow-[0_24px_40px_rgb(22_99_223/0.25)] select-none"
+    />
+  }
 
   <div
     class="relative -mt-12 w-[86%] rounded-xl border border-line bg-surface shadow-soft sm:-mt-16"

@@ -2,12 +2,12 @@
   <app-hero-backdrop />
 
   <div
-    class="shell grid items-center gap-16 pt-10 pb-36 lg:grid-cols-[1.05fr_1fr] lg:pt-16 lg:pb-48"
+    class="shell grid items-center gap-16 pt-10 pb-36 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-48"
   >
     <div class="relative pl-7 sm:pl-10">
       <span
         aria-hidden="true"
-        class="absolute top-1 bottom-0 left-0 w-px bg-linear-to-b from-brand-400 via-brand-200 to-transparent"
+        class="absolute top-1 bottom-0 left-0 w-px origin-top bg-linear-to-b from-brand-400 via-brand-200 to-transparent motion-safe:animate-grow-y"
       ></span>
       <span
         aria-hidden="true"
@@ -18,16 +18,20 @@
 
       <h1
         id="hero-title"
-        class="mt-5 text-[2.75rem] leading-[1.04] font-semibold tracking-[-0.03em] text-balance sm:text-6xl lg:text-[3.5rem] xl:text-[4.25rem]"
+        class="mt-5 max-w-[12ch] text-[3rem] leading-[0.96] font-bold tracking-[-0.04em] text-balance text-ink-900 motion-safe:animate-rise sm:text-7xl lg:text-[4.25rem] xl:text-[5.5rem]"
       >
-        {{ content.title.before }}
-        <span class="pr-1 emphasis">{{ content.title.emphasis }}</span>
-        {{ content.title.after }}
+        <app-typewriter [text]="content.title" [delay]="200" />
       </h1>
 
-      <p class="mt-6 max-w-[34rem] text-lg leading-relaxed text-ink-600">{{ content.summary }}</p>
+      <p
+        class="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-600 motion-safe:animate-rise motion-safe:[animation-delay:120ms]"
+      >
+        {{ content.summary }}
+      </p>
 
-      <div class="mt-10 flex flex-wrap gap-3">
+      <div
+        class="mt-10 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:220ms]"
+      >
         <a [routerLink]="content.primary.path" class="btn btn-primary h-12 px-6">
           {{ content.primary.label }}
         </a>

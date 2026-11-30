@@ -34,7 +34,7 @@
   >
     <h2 class="sr-only">{{ category.label }}</h2>
     <p class="max-w-2xl text-ink-600">{{ category.summary }}</p>
-    <ul class="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    <ul class="mt-10 divide-y divide-line border-y-2 border-t-ink-900 border-b-line">
       @for (service of category.services; track service.id) {
         <li><app-service-card [service]="service" /></li>
       }

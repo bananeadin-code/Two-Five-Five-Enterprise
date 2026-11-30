@@ -14,8 +14,8 @@ export interface SiteConfig {
 
 export const SITE: SiteConfig = {
   name: 'Two Five Five',
-  tagline: 'Desarrollo de software e infraestructura de nube',
-  summary: 'Desarrollo de software e infraestructura en la nube.',
+  tagline: 'Desarrollo de software e infraestructura en la nube',
+  summary: 'Desarrollo de software e infraestructura en la nube pensado para escalar y ser seguro.',
   city: 'Durango',
   email: 'hola@2fivefive.com',
   channels: [],

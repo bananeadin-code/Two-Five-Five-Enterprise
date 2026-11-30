@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DEPLOY_PREVIEW } from '@content/hero';
+import { InfraCloud } from '../infra-cloud/infra-cloud';
 
 const FIRST_STEP_DELAY_MS = 300;
 const STEP_INTERVAL_MS = 350;
 
 @Component({
   selector: 'app-deploy-preview',
+  imports: [InfraCloud],
   templateUrl: './deploy-preview.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `

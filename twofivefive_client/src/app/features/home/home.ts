@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { MANIFESTO } from '@content/hero';
 import { CtaBand } from '@shared/ui/cta-band/cta-band';
 import { Faq } from './sections/faq/faq';
 import { FeaturedProjects } from './sections/featured-projects/featured-projects';
 import { FeaturedProjectsSkeleton } from './sections/featured-projects/featured-projects-skeleton';
+import { Typewriter } from '@shared/ui/typewriter/typewriter';
 import { Hero } from './sections/hero/hero';
 import { ProcessOverview } from './sections/process-overview/process-overview';
 import { ServicesOverview } from './sections/services-overview/services-overview';
@@ -10,6 +12,7 @@ import { ServicesOverview } from './sections/services-overview/services-overview
 @Component({
   selector: 'app-home',
   imports: [
+    Typewriter,
     Hero,
     FeaturedProjects,
     FeaturedProjectsSkeleton,
@@ -22,6 +25,12 @@ import { ServicesOverview } from './sections/services-overview/services-overview
   template: `
     <app-hero />
 
+    <section aria-label="Nuestra forma de trabajar" class="shell py-20 lg:py-28">
+      <p class="max-w-5xl statement text-4xl text-ink-900 sm:text-5xl lg:text-6xl">
+        <app-typewriter [text]="manifesto" [speed]="24" />
+      </p>
+    </section>
+
     @defer (on viewport; prefetch on idle) {
       <app-featured-projects class="motion-safe:animate-fade-in" />
     } @placeholder (minimum 300ms) {
@@ -30,9 +39,23 @@ import { ServicesOverview } from './sections/services-overview/services-overview
       </div>
     }
 
-    <app-services-overview />
-    <app-process-overview />
-    <app-faq />
+    @defer (on viewport) {
+      <app-services-overview class="motion-safe:animate-fade-in" />
+    } @placeholder {
+      <div class="min-h-[44rem]"></div>
+    }
+
+    @defer (on viewport) {
+      <app-process-overview class="motion-safe:animate-fade-in" />
+    } @placeholder {
+      <div class="min-h-[40rem] bg-ink-900"></div>
+    }
+
+    @defer (on viewport) {
+      <app-faq class="motion-safe:animate-fade-in" />
+    } @placeholder {
+      <div class="min-h-[36rem]"></div>
+    }
 
     <app-cta-band
       heading="¿Tienes un proyecto en mente?"
@@ -42,4 +65,6 @@ import { ServicesOverview } from './sections/services-overview/services-overview
     />
   `,
 })
-export class Home {}
+export class Home {
+  protected readonly manifesto = MANIFESTO;
+}

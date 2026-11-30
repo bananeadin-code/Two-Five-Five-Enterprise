@@ -7,9 +7,9 @@ export interface PrivacySection {
 }
 
 export const PRIVACY_CONTROLLER = {
-  name: '[Nombre completo o razón social del responsable]',
+  name: 'Damián Carrasco',
   tradeName: SITE.name,
-  address: '[Calle, número, colonia, C.P.], Durango, Durango, México',
+  address: 'Durango, Durango, México',
   email: SITE.email,
 } as const;
 

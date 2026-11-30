@@ -9,7 +9,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: 'Servicios', path: '/servicios' },
   { label: 'Casos', path: '/casos' },
   { label: 'Proceso', path: '/proceso' },
-  { label: 'Nosotros', path: '/nosotros' },
+  { label: 'Sobre Nosotros', path: '/nosotros' },
 ];
 
 export const CONTACT_LINK: NavLink = { label: 'Contáctanos', path: '/contacto' };
