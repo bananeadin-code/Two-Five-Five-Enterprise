@@ -66,8 +66,8 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Alonso Ruiz',
-    role: 'Secretario de 2 Five Five',
-    focus: ['Atención al cliente', 'El que trae las cocas'],
+    role: 'El que trae las cocas',
+    focus: [''],
   },
 ];
 
