@@ -64,6 +64,11 @@ export const TEAM: readonly TeamMember[] = [
     role: 'Infraestructura en la nube & Pentest',
     focus: ['AWS', 'Docker', 'Linux', 'Pentesting'],
   },
+  {
+    name: 'Alonso Ruiz',
+    role: 'Secretario de 2 Five Five',
+    focus: ['Atención al cliente', 'El que trae las cocas',],
+  },
 ];
 
 export const STACK: readonly StackGroup[] = [

@@ -84,6 +84,13 @@ command="sudo /usr/local/bin/twofivefive-deploy",restrict ssh-ed25519 AAAA... gi
 | Variable | `LIGHTSAIL_HOST` | `origin.2fivefive.com` |
 | Variable | `LIGHTSAIL_KNOWN_HOSTS` | Salida de `ssh-keyscan -t ed25519 origin.2fivefive.com`, verificada contra la huella de la instancia |
 
+## CloudFront y WAF
+
+- Origen `origin.2fivefive.com`, HTTPS, *Origin path* vacío, cabecera `X-Origin-Verify` con el secreto de Caddy.
+- Comportamiento `/api/*`: todos los métodos, *CachingDisabled*, *AllViewerExceptHostHeader*, sin la función `spa-rewrite`.
+- Comportamiento `/sitemap.xml`: mismo origen, `GET, HEAD`, *CachingDisabled*, *AllViewerExceptHostHeader*, sin la función `spa-rewrite`. El server genera el sitemap con las páginas públicas y los casos de la base; `robots.txt` lo sirve S3.
+- En el paquete de protección (Web ACL) de la distribución, la regla `SizeRestrictions_BODY` de `AWSManagedRulesCommonRuleSet` va en **Count**. En *Block* rechaza cualquier cuerpo de más de 8 KB y bloquea la subida de portadas; el límite real lo aplica el server (5 MB, solo admin).
+
 ## Operación
 
 ```bash
