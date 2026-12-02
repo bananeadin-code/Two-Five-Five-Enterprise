@@ -45,12 +45,12 @@ export const TEAM: readonly TeamMember[] = [
     focus: ['React', 'Node.js', 'Spring boot', 'TypeScript', 'Bases de datos', 'AWS', 'Golang'],
   },
   {
-    name: 'Rodolfo Alexander',
+    name: 'Rodolfo Reyes',
     role: 'Cloud & Redes',
     focus: ['AWS', 'Docker', 'Linux', 'IoT', 'Redes'],
   },
   {
-    name: 'Néstor',
+    name: 'Néstor Moreno',
     role: 'Redes & seguridad',
     focus: ['Seguridad en redes', 'Hardening', 'Pentesting'],
   },
@@ -66,8 +66,8 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Alonso Ruiz',
-    role: 'El que trae las cocas',
-    focus: [''],
+    role: 'Secretario de 2 Five Five',
+    focus: ['Atención al cliente', 'Administrador de proyectos'],
   },
 ];
 

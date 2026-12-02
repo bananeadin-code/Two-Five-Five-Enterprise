@@ -7,9 +7,9 @@ export interface PrivacySection {
 }
 
 export const PRIVACY_CONTROLLER = {
-  name: 'Damián Carrasco',
+  name: 'Ernesto Alonso Salas Ruiz',
   tradeName: SITE.name,
-  address: 'Durango, Durango, México',
+  address: 'Epidio G. Velázquez 208, Durango, Durango, México',
   email: SITE.email,
 } as const;
 
