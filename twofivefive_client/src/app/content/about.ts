@@ -51,7 +51,7 @@ export const TEAM: readonly TeamMember[] = [
   },
   {
     name: 'Néstor Moreno',
-    role: 'Redes & seguridad',
+    role: 'Redes & Seguridad',
     focus: ['Seguridad en redes', 'Hardening', 'Pentesting'],
   },
   {

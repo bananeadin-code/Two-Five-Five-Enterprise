@@ -83,7 +83,7 @@ export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
         id: 'monitoreo',
         title: 'Monitoreo y seguridad',
         summary: 'Vigilamos la disponibilidad y el rendimiento de tus servicios.',
-        stack: ['CloudFlare', 'Bases de datos', 'Linux'],
+        stack: ['CloudWatch', 'Respaldos', 'Linux', 'Automatización'],
         includes: ['Métricas y alertas', 'Copias de seguridad', 'Hardening de servidores'],
       },
     ],
