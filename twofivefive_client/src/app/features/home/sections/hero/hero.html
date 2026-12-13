@@ -1,37 +1,24 @@
-<section aria-labelledby="hero-title" class="relative isolate overflow-hidden">
-  <app-hero-backdrop />
+<section aria-labelledby="hero-title" class="relative isolate">
+  <div class="shell pt-12 pb-12 lg:pt-20 lg:pb-16">
+    <p class="flex items-center gap-2.5 text-sm font-medium text-brand-700">
+      {{ content.availability }}
+    </p>
 
-  <div
-    class="shell grid items-center gap-16 pt-10 pb-36 lg:grid-cols-[1.1fr_1fr] lg:pt-16 lg:pb-48"
-  >
-    <div class="relative pl-7 sm:pl-10">
-      <span
-        aria-hidden="true"
-        class="absolute top-1 bottom-0 left-0 w-px origin-top bg-linear-to-b from-brand-400 via-brand-200 to-transparent motion-safe:animate-grow-y"
-      ></span>
-      <span
-        aria-hidden="true"
-        class="absolute top-[0.4rem] left-0 size-2 -translate-x-1/2 rotate-45 bg-brand-600"
-      ></span>
+    <h1
+      id="hero-title"
+      class="mt-6 text-[3rem] leading-[0.95] font-bold tracking-[-0.045em] text-balance text-ink-900 motion-safe:animate-rise sm:text-7xl lg:text-[6.5rem] xl:text-[8rem]"
+    >
+      <app-typewriter [text]="content.title" [delay]="200" />
+    </h1>
 
-      <p class="text-sm font-medium text-brand-700">{{ content.availability }}</p>
-
-      <h1
-        id="hero-title"
-        class="mt-5 max-w-[12ch] text-[3rem] leading-[0.96] font-bold tracking-[-0.04em] text-balance text-ink-900 motion-safe:animate-rise sm:text-7xl lg:text-[4.25rem] xl:text-[5.5rem]"
-      >
-        <app-typewriter [text]="content.title" [delay]="200" />
-      </h1>
-
-      <p
-        class="mt-7 max-w-[34rem] text-lg leading-relaxed text-ink-600 motion-safe:animate-rise motion-safe:[animation-delay:120ms]"
-      >
+    <div
+      class="mt-10 grid gap-8 motion-safe:animate-rise motion-safe:[animation-delay:120ms] lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
+    >
+      <p class="max-w-[38rem] text-lg leading-relaxed text-ink-600 lg:text-xl">
         {{ content.summary }}
       </p>
 
-      <div
-        class="mt-10 flex flex-wrap gap-3 motion-safe:animate-rise motion-safe:[animation-delay:220ms]"
-      >
+      <div class="flex flex-wrap gap-3">
         <a [routerLink]="content.primary.path" class="btn btn-primary h-12 px-6">
           {{ content.primary.label }}
         </a>
@@ -40,7 +27,28 @@
         </a>
       </div>
     </div>
+  </div>
 
-    <app-deploy-preview />
+  <div class="shell">
+    <div
+      class="hero-stage relative overflow-hidden rounded-2xl px-5 py-12 motion-safe:animate-rise motion-safe:[animation-delay:220ms] sm:px-10 lg:py-16"
+    >
+      <app-deploy-preview class="relative z-10" />
+    </div>
+  </div>
+
+  <div class="shell mt-16 lg:mt-20">
+    <ul
+      aria-label="Tecnologías con las que trabajamos"
+      class="grid grid-cols-3 border-y border-line sm:grid-cols-6"
+    >
+      @for (tech of stack; track tech) {
+        <li
+          class="stack-cell px-3 py-7 text-center text-base font-semibold tracking-tight text-ink-400 transition-colors duration-200 hover:text-ink-900"
+        >
+          {{ tech }}
+        </li>
+      }
+    </ul>
   </div>
 </section>

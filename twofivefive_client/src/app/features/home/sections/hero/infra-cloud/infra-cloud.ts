@@ -36,7 +36,7 @@ interface CloudPalette {
 }
 
 const PALETTES: Record<Theme, CloudPalette> = {
-  light: { low: 0x1663df, high: 0x5fa8ff, link: 0x5fa8ff, linkOpacity: 0.4, size: 0.075 },
+  light: { low: 0x0a3a9e, high: 0x1663df, link: 0x1150bb, linkOpacity: 0.7, size: 0.09 },
   dark: { low: 0x4a88f0, high: 0xd6e9ff, link: 0x6fb2ff, linkOpacity: 0.5, size: 0.085 },
 };
 

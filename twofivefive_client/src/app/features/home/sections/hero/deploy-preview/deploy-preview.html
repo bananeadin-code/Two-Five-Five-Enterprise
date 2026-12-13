@@ -1,18 +1,22 @@
-<div role="img" [attr.aria-label]="preview.description" class="relative mx-auto max-w-lg">
+<div
+  role="img"
+  [attr.aria-label]="preview.description"
+  class="relative mx-auto grid max-w-lg items-center lg:max-w-6xl lg:grid-cols-[1.2fr_1fr] lg:gap-12"
+>
   @defer (on idle) {
-    <app-infra-cloud class="ml-auto w-[96%] motion-safe:animate-fade-in" />
+    <app-infra-cloud class="ml-auto w-[96%] motion-safe:animate-fade-in lg:mx-auto lg:w-full" />
   } @placeholder {
     <img
       src="brand/logo-mark.png"
       alt=""
       width="534"
       height="355"
-      class="pointer-events-none ml-auto w-[88%] drop-shadow-[0_24px_40px_rgb(22_99_223/0.25)] select-none"
+      class="pointer-events-none ml-auto w-[88%] drop-shadow-[0_24px_40px_rgb(22_99_223/0.25)] select-none lg:mx-auto"
     />
   }
 
   <div
-    class="relative -mt-12 w-[86%] rounded-xl border border-line bg-surface shadow-soft sm:-mt-16"
+    class="relative -mt-12 w-[86%] rounded-xl border border-line bg-surface shadow-[0_40px_80px_-30px_rgb(5_10_30/0.6)] sm:-mt-16 lg:mt-0 lg:w-full lg:max-w-md"
   >
     <div class="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
       <div class="min-w-0">

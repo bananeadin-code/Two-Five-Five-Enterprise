@@ -29,9 +29,9 @@ export interface DeployPreviewContent {
 
 export const HERO: HeroContent = {
   availability: 'Agenda abierta para nuevos proyectos',
-  title: 'Tu infraestructura, ligera como una nube.',
+  title: 'Tu infraestructura, desplegada con seguridad y escalabilidad en la nube.',
   summary:
-    'Desarrollamos software a medida y lo llevamos a la nube: infraestructura, despliegues y monitoreo listos para crecer contigo.',
+    'Desarrollamos software a medida y lo llevamos a la nube con toda su infraestructura, despliegues y monitoreo listos para crecer contigo.',
   primary: { label: 'Cuéntanos tu proyecto', path: '/contacto' },
   secondary: { label: 'Ver casos', path: '/casos' },
 };
@@ -50,6 +50,15 @@ export const DEPLOY_PREVIEW: DeployPreviewContent = {
   ],
   footnote: 'Publicado hace 2 min',
 };
+
+export const HERO_STACK: readonly string[] = [
+  'AWS',
+  'Frontend',
+  'Backend',
+  'Docker',
+  'Terraform',
+  'CI/CD',
+];
 
 export const MANIFESTO =
   'Escribimos el software que tu negocio necesita hoy y levantamos la infraestructura que lo sostiene mañana.';

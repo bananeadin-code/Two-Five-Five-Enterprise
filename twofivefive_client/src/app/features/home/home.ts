@@ -26,7 +26,9 @@ import { ServicesOverview } from './sections/services-overview/services-overview
     <app-hero />
 
     <section aria-label="Nuestra forma de trabajar" class="shell py-20 lg:py-28">
-      <p class="max-w-5xl statement text-4xl text-ink-900 sm:text-5xl lg:text-6xl">
+      <p
+        class="max-w-5xl font-display text-4xl leading-[1.08] font-medium tracking-[-0.035em] text-balance text-ink-900 sm:text-5xl lg:text-6xl"
+      >
         <app-typewriter [text]="manifesto" [speed]="24" />
       </p>
     </section>
