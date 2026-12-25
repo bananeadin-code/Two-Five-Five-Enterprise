@@ -21,12 +21,46 @@
         }
         document.documentElement.setAttribute('data-theme', theme);
         if (theme === 'dark') {
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#070e1d');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0b0e');
         }
       })();
     </script>
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/png" href="brand/logo-cloud.png" />
+    <link rel="icon" href="/brand/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/brand/logo-cloud.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="2 Five Five" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="Two Five Five - Desarrollo de software y nube" />
+    <meta
+      property="og:description"
+      content="Two Five Five desarrolla software a medida y diseña, despliega y monitorea infraestructura en la nube."
+    />
+    <meta property="og:image" content="https://2fivefive.com/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de 2 Five Five" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://2fivefive.com/brand/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "2 Five Five",
+        "alternateName": "Two Five Five",
+        "url": "https://2fivefive.com/",
+        "logo": "https://2fivefive.com/brand/logo-cloud.png",
+        "email": "servicios@2fivefive.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Durango",
+          "addressCountry": "MX"
+        }
+      }
+    </script>
   </head>
   <body>
     <app-root></app-root>

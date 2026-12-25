@@ -12,7 +12,7 @@ export const THEME_STORAGE_KEY = 'tff-theme';
 
 export const THEME_COLOR: Record<Theme, string> = {
   light: '#f5f8fe',
-  dark: '#070e1d',
+  dark: '#0a0b0e',
 };
 
 const REVEAL_DURATION_MS = 560;
