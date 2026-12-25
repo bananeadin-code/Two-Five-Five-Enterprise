@@ -118,10 +118,10 @@ function linkSegments(points: number[][]): number[] {
       <canvas #canvas class="block h-full w-full" aria-hidden="true"></canvas>
     } @else {
       <img
-        src="brand/logo-mark.png"
+        src="brand/logo-cloud.png"
         alt=""
-        width="534"
-        height="355"
+        width="512"
+        height="512"
         class="pointer-events-none h-full w-full object-contain select-none"
       />
     }

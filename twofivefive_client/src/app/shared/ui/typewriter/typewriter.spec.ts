@@ -17,9 +17,10 @@ describe('Typewriter', () => {
     expect(element.querySelector('.sr-only')?.textContent?.trim()).toBe(TEXT);
   });
 
-  it('reserves the space of the full text so the layout does not shift', async () => {
+  it('lays out the full text in a single flow so lines never re-wrap while typing', async () => {
     const element = await setup();
-    expect(element.querySelector('.invisible')?.textContent?.trim()).toBe(TEXT);
+    const flow = element.querySelector('[aria-hidden="true"]');
+    expect(flow?.textContent).toBe(TEXT);
   });
 
   it('hides the animated copy from screen readers', async () => {
